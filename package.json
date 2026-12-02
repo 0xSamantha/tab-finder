@@ -1,0 +1,42 @@
+{
+  "name": "tab-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn a song title or YouTube link into bass and guitar tablature, transcribed from the audio.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -n server,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "tsc -p tsconfig.json --noEmit && vite build --config web/vite.config.ts",
+    "start": "tsx src/server/index.ts",
+    "cli": "tsx scripts/cli.ts",
+    "ingest": "tsx scripts/ingest.ts",
+    "audit": "tsx scripts/dataset-audit.ts",
+    "align": "tsx scripts/dataset-align.ts",
+    "model-check": "tsx scripts/model-check.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@distube/ytdl-core": "^5.2.1",
+    "@spotify/basic-pitch": "^1.0.1",
+    "@tensorflow/tfjs": "^3.21.0",
+    "@tensorflow/tfjs-backend-wasm": "^3.21.0",
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}

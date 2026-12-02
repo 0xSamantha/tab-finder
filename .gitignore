@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/cache/
+data/tmp/
+data/tabs/
+data/datasets/
+data/private/
+*.license-audit.json
+*.log
+.DS_Store
+.env
